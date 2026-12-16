@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import Image from "next/image";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
@@ -18,6 +19,26 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/use-toast";
 import { useModalStore } from "@/hooks/use-modal-store";
+import peterImg from "@/public/peter-img.jpg";
+
+// Shown in the thank-you modal: the owner's photo with a small success badge.
+function ThankYouAvatar() {
+  return (
+    <div className="relative h-24 w-24 shrink-0">
+      <Image
+        src={peterImg}
+        alt="Pierre Damien Murindangabo Cyuzuzo"
+        fill
+        sizes="96px"
+        className="rounded-full object-cover border-2 border-border"
+        placeholder="blur"
+      />
+      <span className="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center rounded-full border-2 border-background bg-green-500 text-white">
+        <Icons.check className="h-4 w-4" />
+      </span>
+    </div>
+  );
+}
 
 const formSchema = z.object({
   name: z.string().min(3, {
@@ -64,7 +85,7 @@ export function ContactForm() {
         title: "Thank you!",
         description:
           "Your message has been received! I appreciate your contact and will get back to you shortly.",
-        icon: Icons.successAnimated,
+        icon: ThankYouAvatar,
       });
     } catch (err) {
       console.error("Contact form submission failed", err);
