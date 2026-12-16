@@ -9,6 +9,9 @@ import { pagesConfig } from "@/config/pages";
 export const metadata: Metadata = {
   title: pagesConfig.experience.metadata.title,
   description: pagesConfig.experience.metadata.description,
+  alternates: {
+    canonical: "/experience",
+  },
 };
 
 const renderContent = (tabVal: string) => {

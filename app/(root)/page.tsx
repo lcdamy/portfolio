@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 
 import { AnimatedSection } from "@/components/common/animated-section";
 import { AnimatedText } from "@/components/common/animated-text";
@@ -44,13 +43,24 @@ export default function IndexPage() {
     ],
   };
 
+  // Tells Google the site's name for search results.
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.authorName,
+    alternateName: "Pierre Damien Murindangabo Cyuzuzo",
+    url: siteConfig.url,
+  };
+
 
   return (
     <ClientPageWrapper>
-      <Script
-        id="schema-person"
+      {/* Rendered on the server so crawlers see it in the initial HTML. */}
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([personSchema, websiteSchema]),
+        }}
       />
 
       <section className="flex min-h-[calc(100svh-5rem)] items-center py-10 md:py-16">

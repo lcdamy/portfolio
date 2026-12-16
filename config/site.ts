@@ -3,7 +3,7 @@ export const siteConfig = {
   authorName: "lcdamy",
   username: "lcdamy",
   description:
-    "lcdamy's portfolio - A software engineer and technical lead with 10+ years of experience delivering digital solutions across digital identity, fintech, logistics and public health.",
+    "Portfolio of Pierre Damien Murindangabo Cyuzuzo (lcdamy), a software engineer and technical lead with 10+ years of experience delivering digital solutions across digital identity, fintech, logistics and public health.",
   url: "https://lcdamy.netlify.app",
   links: {
     twitter: "https://x.com/lcdamy",
